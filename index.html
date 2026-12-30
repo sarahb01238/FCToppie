@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FC TOPPIE - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="images/FC toppie logo.png" alt="FC Toppie Logo">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">home</a></li>
+      <li><a href="Wie.html">wij-zijn-we?</a></li>
+      <li><a href="Doe.html">engageer u!</a></li>
+      <li><a href="Gedragscode.html">gedragscode</a></li>
+    </ul>
+  </nav>
+
+  <main class="hero-wrapper">
+    <img id="startFoto" class="hero-img" src="images/startpagina.png" alt="FC Toppie Startpagina">
+    <img id="playKnop" class="play-btn" src="images/play.png" alt="Play video">
+    <video id="startVideo" class="hero-video" src="images/start_video.mp4" controls playsinline></video>
+  </main>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const playKnop = document.getElementById('playKnop');
+      const startFoto = document.getElementById('startFoto');
+      const startVideo = document.getElementById('startVideo');
+
+      // Na 1 seconde fadet de play-knop in
+      setTimeout(() => {
+        playKnop.classList.add('visible');
+      }, 1000);
+
+      // Klikken start de video
+      playKnop.addEventListener('click', () => {
+        startFoto.style.display = 'none';
+        playKnop.style.display = 'none';
+        startVideo.style.display = 'block';
+        startVideo.volume = 1;
+        startVideo.play();
+      });
+
+      // Audio uitfaden tijdens de laatste 3 seconden van de video
+      const fadeDuur = 3;
+      startVideo.addEventListener('timeupdate', () => {
+        if (!startVideo.duration) return;
+        const resterend = startVideo.duration - startVideo.currentTime;
+        if (resterend <= fadeDuur && resterend >= 0) {
+          startVideo.volume = Math.max(0, Math.min(1, resterend / fadeDuur));
+        } else if (resterend > fadeDuur && startVideo.volume !== 1) {
+          startVideo.volume = 1;
+        }
+      });
+
+      // Reset volume bij einde voor eventuele herhaling
+      startVideo.addEventListener('ended', () => {
+        startVideo.volume = 1;
+      });
+    });
+  </script>
+
+</body>
+</html>
